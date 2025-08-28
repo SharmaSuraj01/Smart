@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Shop • Premium</title>
+  <meta name="description" content="Premium e-commerce product listing with cart, search, sorting and checkout drawer built with HTML, CSS and JavaScript." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Loading Spinner -->
+  <div id="loader" class="loader">
+    <div class="spinner"></div>
+    <p>Loading products...</p>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="brand">
+      <img src="images/shop.jpg" alt="Logo" class="logo">
+      <span class="brand-name">Smart Shop</span>
+    </div>
+
+    <div class="controls">
+      <div class="search-wrapper">
+        <input id="searchBar" type="text" placeholder="Search products..." aria-label="Search products">
+        <i class="ri-search-line search-icon"></i>
+      </div>
+      
+      <select id="categoryFilter" aria-label="Filter by category">
+        <option value="">All Categories</option>
+        <option value="audio">Audio</option>
+        <option value="accessories">Accessories</option>
+        <option value="wearables">Wearables</option>
+      </select>
+
+      <select id="sortSelect" aria-label="Sort products">
+        <option value="">Sort</option>
+        <option value="low">Price: Low → High</option>
+        <option value="high">Price: High → Low</option>
+        <option value="name">Name A → Z</option>
+        <option value="rating">Rating: High → Low</option>
+      </select>
+
+      <button id="darkToggle" class="icon-btn" aria-label="Toggle theme">
+        <i class="ri-moon-line"></i>
+      </button>
+
+      <button id="openCart" class="cart-button" aria-label="Open cart">
+        <i class="ri-shopping-cart-2-line"></i>
+        <span id="cartCount" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>I see it. I like it. I shop it.</h1>
+      <p>Discover premium gadgets you'll love—quality picks at unbeatable prices.</p>
+      <a href="#products" class="cta">Shop Now</a>
+    </div>
+    <div class="hero-art">
+      <img src="images/WhatsApp Image 2023-05-02 at 22.07.00.jpg" alt="Premium gadgets showcase">
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat">
+      <i class="ri-truck-line"></i>
+      <span>Free Delivery</span>
+    </div>
+    <div class="stat">
+      <i class="ri-shield-check-line"></i>
+      <span>1 Year Warranty</span>
+    </div>
+    <div class="stat">
+      <i class="ri-customer-service-2-line"></i>
+      <span>24/7 Support</span>
+    </div>
+    <div class="stat">
+      <i class="ri-money-rupee-circle-line"></i>
+      <span>Best Prices</span>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="strip">
+    <div class="strip-track">
+      <img src="images/btspeaker.jpg" alt="Bluetooth Speaker">
+      <img src="images/charger.webp" alt="Fast Charger">
+      <img src="images/datacable.jpg" alt="Data Cable">
+      <img src="images/earbuds.webp" alt="Wireless Earbuds">
+      <img src="images/smartwatch.jpg" alt="Smart Watch">
+      <img src="images/tripod.jpg" alt="Tripod Stand">
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="product-section">
+    <div class="section-header">
+      <h2>Premium Collection</h2>
+      <div class="view-toggle">
+        <button id="gridView" class="view-btn active"><i class="ri-grid-line"></i></button>
+        <button id="listView" class="view-btn"><i class="ri-list-line"></i></button>
+      </div>
+    </div>
+    <div id="productList" class="product-list"></div>
+    <div id="noResults" class="no-results" style="display:none;">
+      <i class="ri-search-line"></i>
+      <h3>No products found</h3>
+      <p>Try adjusting your search or filters</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Smart Shop</h4>
+        <p>Your premium destination for quality gadgets and accessories.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="#"><i class="ri-facebook-line"></i></a>
+          <a href="#"><i class="ri-twitter-line"></i></a>
+          <a href="#"><i class="ri-instagram-line"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Smart Shop • Built with ❤️ using HTML, CSS & JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="overlay" class="overlay" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Your Cart (<span id="cartItemCount">0</span>)</h3>
+      <button id="closeCart" class="icon-btn" aria-label="Close cart"><i class="ri-close-line"></i></button>
+    </div>
+
+    <div id="cartItems" class="drawer-body"></div>
+
+    <div class="drawer-coupon">
+      <input id="couponInput" type="text" placeholder="Enter coupon code (SAVE10, SAVE20)" maxlength="10">
+      <button id="applyCoupon" class="btn-sm">Apply</button>
+      <span id="couponMsg" class="coupon-msg"></span>
+    </div>
+
+    <div class="drawer-summary">
+      <div class="row"><span>Subtotal</span><span>₹<strong id="subtotal">0</strong></span></div>
+      <div class="row"><span>Discount</span><span class="discount-amount">− ₹<strong id="discount">0</strong></span></div>
+      <div class="row"><span>Shipping</span><span class="shipping">FREE</span></div>
+      <div class="row total"><span>Total</span><span>₹<strong id="grandTotal">0</strong></span></div>
+      <button id="checkoutBtn" class="checkout-btn">
+        <i class="ri-secure-payment-line"></i>
+        Secure Checkout
+      </button>
+      <button id="clearCart" class="clear-cart-btn">Clear Cart</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
