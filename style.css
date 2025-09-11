@@ -1,4 +1,4 @@
-/* ---------- Base / Theme ---------- */
+/*Base / Theme*/
 :root{
   --bg:#f8fafc;
   --card:#ffffff;
@@ -41,7 +41,7 @@ body{
   line-height:1.6;
 }
 
-/* ---------- Loader ---------- */
+/*Loader*/
 .loader{
   position:fixed; inset:0; background:var(--bg); display:flex; flex-direction:column;
   align-items:center; justify-content:center; z-index:9999;
@@ -54,7 +54,7 @@ body{
 @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
 .loader.hidden{display:none;}
 
-/* ---------- Toast Notifications ---------- */
+/*Toast Notifications*/
 .toast-container{
   position:fixed; top:20px; right:20px; z-index:1000;
   display:flex; flex-direction:column; gap:12px;
@@ -69,7 +69,7 @@ body{
 .toast.warning{border-left-color:var(--warning);}
 @keyframes slideIn{to{transform:translateX(0)}}
 
-/* ---------- Header ---------- */
+/*Header*/
 .site-header{
   position:sticky; top:0; z-index:50;
   display:flex; align-items:center; justify-content:space-between;
@@ -124,7 +124,7 @@ body{
   border-radius:999px; min-width:20px; text-align:center;
 }
 
-/* ---------- Hero ---------- */
+/*Hero*/
 .hero{
   max-width:1200px; margin:32px auto; padding:32px 24px;
   display:grid; grid-template-columns:1.1fr 0.9fr; gap:32px; align-items:center;
@@ -146,7 +146,7 @@ body{
 .cta:hover{background:var(--accent-hover); transform:translateY(-2px); box-shadow:var(--shadow-lg);}
 .hero-art img{width:100%; height:300px; object-fit:cover; border-radius:16px;}
 
-/* ---------- Stats Bar ---------- */
+/*Stats Bar*/
 .stats-bar{
   max-width:1200px; margin:0 auto 32px; display:grid;
   grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; padding:0 24px;
@@ -160,7 +160,7 @@ body{
 .stat i{font-size:24px; color:var(--accent);}
 .stat span{font-weight:600;}
 
-/* ---------- Scrolling Strip ---------- */
+/* Scrolling Strip */
 .strip{overflow:hidden; margin:32px auto; max-width:1200px; padding:0 24px;}
 .strip-track{
   display:flex; gap:20px; padding:16px 0; animation:slide 30s linear infinite;
@@ -209,14 +209,14 @@ body{
 .add-btn:hover{background:var(--accent-hover); transform:translateY(-2px);}
 .add-btn:disabled{opacity:0.6; cursor:not-allowed;}
 
-/* ---------- No Results ---------- */
+/*No Results*/
 .no-results{
   text-align:center; padding:60px 20px; color:var(--muted);
 }
 .no-results i{font-size:48px; margin-bottom:16px; color:var(--muted);}
 .no-results h3{font-size:24px; margin-bottom:8px;}
 
-/* ---------- Cart Drawer ---------- */
+/*Cart Drawer*/
 .overlay{
   position:fixed; inset:0; background:rgba(0,0,0,0.6); display:none; z-index:60;
   backdrop-filter:blur(4px);
@@ -302,7 +302,7 @@ body{
 }
 .clear-cart-btn:hover{background:var(--error); color:white;}
 
-/* ---------- Footer ---------- */
+/*Footer*/
 footer{background:var(--primary); color:white; margin-top:60px;}
 .footer-content{
   max-width:1200px; margin:0 auto; padding:40px 24px; display:grid;

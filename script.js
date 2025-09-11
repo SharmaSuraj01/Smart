@@ -1,4 +1,4 @@
-/* ---------- Enhanced Data ---------- */
+/* Enhanced Data */
 const products = [
   { 
     id:1, name:"Bluetooth Speaker", price:999, image:"images/btspeaker.jpg", 
@@ -32,7 +32,7 @@ const products = [
   },
 ];
 
-/* ---------- Enhanced State Management ---------- */
+/*Enhanced State Management*/
 const STORAGE_KEYS = {
   CART: "smartshop_cart_v2",
   THEME: "smartshop_theme",
@@ -62,9 +62,8 @@ function saveToStorage(key, data) {
   }
 }
 
-/* ---------- Enhanced Elements ---------- */
+/* Enhanced Elements */
 const elements = {
-  // Existing elements
   productList: document.getElementById("productList"),
   searchBar: document.getElementById("searchBar"),
   sortSelect: document.getElementById("sortSelect"),
@@ -86,7 +85,6 @@ const elements = {
   clearCartBtn: document.getElementById("clearCart"),
   darkToggle: document.getElementById("darkToggle"),
   
-  // New elements
   loader: document.getElementById("loader"),
   toastContainer: document.getElementById("toastContainer"),
   noResults: document.getElementById("noResults"),
@@ -95,7 +93,7 @@ const elements = {
   year: document.getElementById("year")
 };
 
-/* ---------- Enhanced Initialization ---------- */
+/*Enhanced Initialization*/
 document.addEventListener('DOMContentLoaded', () => {
   showLoader();
   
@@ -124,7 +122,7 @@ function hideLoader() {
   elements.loader.classList.add('hidden');
 }
 
-/* ---------- Toast Notifications ---------- */
+/*Toast Notifications*/
 function showToast(message, type = 'success') {
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;
@@ -153,7 +151,7 @@ function getToastIcon(type) {
   return icons[type] || 'check-circle';
 }
 
-/* ---------- Enhanced Product Rendering ---------- */
+/* Enhanced Product Rendering */
 function productCard(product) {
   const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
   const isLowStock = product.stock <= 5;
@@ -205,7 +203,7 @@ function renderProducts(productList) {
   elements.productList.innerHTML = productList.map(productCard).join('');
 }
 
-/* ---------- Enhanced Search & Filter ---------- */
+/* Enhanced Search & Filter */
 let searchTimeout;
 
 function setupEventListeners() {
@@ -279,7 +277,7 @@ function applySorting(productList) {
   }
 }
 
-/* ---------- View Management ---------- */
+/* View Management */
 function setView(viewType) {
   currentView = viewType;
   saveToStorage(STORAGE_KEYS.VIEW_PREFERENCE, viewType);
@@ -293,7 +291,7 @@ function restoreViewPreference() {
   setView(currentView);
 }
 
-/* ---------- Enhanced Cart Management ---------- */
+/* Enhanced Cart Management */
 function handleProductAction(event) {
   const productId = event.target.dataset.add;
   if (!productId) return;
@@ -383,7 +381,7 @@ function clearCart() {
   }
 }
 
-/* ---------- Enhanced Cart Rendering ---------- */
+/* Enhanced Cart Rendering */
 function renderCart() {
   const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
   elements.cartCount.textContent = totalItems;
@@ -423,7 +421,7 @@ function renderCart() {
   updateCartTotals();
 }
 
-/* ---------- Enhanced Coupon System ---------- */
+/* Enhanced Coupon System */
 const coupons = {
   'SAVE10': { discount: 0.10, minOrder: 0, description: '10% off' },
   'SAVE20': { discount: 0.20, minOrder: 1000, description: '20% off on orders above ₹1000' },
@@ -492,7 +490,7 @@ function updateCartTotals() {
   discountRow.style.display = discount > 0 ? 'flex' : 'none';
 }
 
-/* ---------- Enhanced Checkout ---------- */
+/* Enhanced Checkout */
 function processCheckout() {
   if (cart.length === 0) {
     showToast('Your cart is empty!', 'warning');
@@ -553,7 +551,7 @@ function showOrderConfirmation(order) {
   alert(message);
 }
 
-/* ---------- Drawer Management ---------- */
+/* Drawer Management */
 function openDrawer() {
   elements.overlay.classList.add('show');
   elements.drawer.classList.add('open');
@@ -570,7 +568,7 @@ function closeDrawer() {
   document.body.style.overflow = '';
 }
 
-/* ---------- Enhanced Theme Management ---------- */
+/Enhanced Theme Management */
 function toggleTheme() {
   const isDark = document.documentElement.classList.toggle('dark');
   saveToStorage(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
@@ -593,21 +591,21 @@ function restoreTheme() {
   updateThemeIcon();
 }
 
-/* ---------- Keyboard Navigation ---------- */
+/* Keyboard Navigation */
 document.addEventListener('keydown', (e) => {
   // Close drawer with Escape
   if (e.key === 'Escape' && elements.drawer.classList.contains('open')) {
     closeDrawer();
   }
   
-  // Quick search with Ctrl/Cmd + K
+  // Quick search with Ctrl+ K
   if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
     e.preventDefault();
     elements.searchBar.focus();
   }
 });
 
-/* ---------- Performance Optimizations ---------- */
+/* Performance Optimizations */
 // Lazy loading for images
 if ('IntersectionObserver' in window) {
   const imageObserver = new IntersectionObserver((entries) => {
